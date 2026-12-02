@@ -28,7 +28,7 @@ struct GaleriaPageView: View {
                     endPoint: .bottom
                 )
                 
-                // Datos del destino alineados en la parte inferior
+                // Tarjeta de información con efecto de desenfoque (glassmorphism)
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
                         Text(destino.pais)
@@ -52,12 +52,17 @@ struct GaleriaPageView: View {
                     
                     Text(destino.descripcion)
                         .font(AppTypography.subheadline)
-                        .foregroundColor(.white.opacity(0.8))
+                        .foregroundColor(.white.opacity(0.85))
                         .lineLimit(3)
-                        .padding(.top, 4)
+                        .padding(.top, 2)
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 60)
+                .padding(18)
+                .background(.ultraThinMaterial)
+                .environment(\.colorScheme, .dark)
+                .clipShape(RoundedRectangle(cornerRadius: AppDimens.Radius.large))
+                .shadow(color: .black.opacity(0.25), radius: 12, y: 6)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 50)
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
         }

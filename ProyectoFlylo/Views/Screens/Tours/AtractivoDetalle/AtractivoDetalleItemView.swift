@@ -31,7 +31,8 @@ struct AtractivoDetalleItemView: View {
                 .font(.subheadline)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
-                .background(Color.black.opacity(0.65))
+                .background(.ultraThinMaterial)
+                .environment(\.colorScheme, .dark)
                 .clipShape(Capsule())
                 .padding(12)
             }
@@ -109,9 +110,7 @@ struct AtractivoDetalleItemView: View {
                         .font(AppTypography.title3)
                         .foregroundStyle(AppColors.secondary)
                     
-                    Text(desc.htmlToPlainText)
-                        .font(AppTypography.body)
-                        .foregroundStyle(AppColors.textSecondary)
+                    Text(desc.htmlToAttributedString())
                         .lineSpacing(4)
                 }
                 .padding(14)

@@ -49,9 +49,9 @@ extension MenuItemTurismo {
             ruta: .estadisticas
         ),
         MenuItemTurismo(
-            nombre: "Destinos PA1",
-            descripcion: "Catálogo original de destinos",
-            icono: "sparkles",
+            nombre: "Destinos Populares",
+            descripcion: "Selección destacada para visitar",
+            icono: "safari.fill",
             ruta: .destinosPopulares
         )
     ]

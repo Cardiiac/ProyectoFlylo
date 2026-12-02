@@ -32,7 +32,7 @@ extension String {
             let nsAttributedString = try NSAttributedString(data: data, options: options, documentAttributes: nil)
             var attributedString = try AttributedString(nsAttributedString, including: \.uiKit)
             attributedString.font = .body
-            attributedString.foregroundColor = .primary
+            attributedString.foregroundColor = AppColors.textSecondary
             return attributedString
         } catch {
             return AttributedString(self)

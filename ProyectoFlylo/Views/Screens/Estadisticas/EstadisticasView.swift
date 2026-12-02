@@ -32,7 +32,7 @@ struct EstadisticasView: View {
                                 .font(AppTypography.title)
                                 .foregroundStyle(AppColors.secondary)
                             
-                            Text("Millones de turistas internacionales por destino (Datos obtenidos de Alwaysdata).")
+                            Text("Millones de turistas internacionales que visitan cada destino al año.")
                                 .font(AppTypography.subheadline)
                                 .foregroundStyle(AppColors.textSecondary)
                         }

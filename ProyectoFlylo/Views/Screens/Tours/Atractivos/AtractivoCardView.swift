@@ -29,7 +29,8 @@ struct AtractivoCardView: View {
                 }
                 .padding(.horizontal, 7)
                 .padding(.vertical, 4)
-                .background(Color.black.opacity(0.65))
+                .background(.ultraThinMaterial)
+                .environment(\.colorScheme, .dark)
                 .clipShape(Capsule())
                 .padding(8)
             }

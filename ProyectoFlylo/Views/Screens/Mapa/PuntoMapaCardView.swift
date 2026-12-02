@@ -54,10 +54,9 @@ struct PuntoMapaCardView: View {
             .padding(.top, 2)
         }
         .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: AppDimens.Radius.medium)
-                .fill(Color.white)
-                .shadow(color: Color.black.opacity(0.12), radius: 8, x: 0, y: 3)
-        )
+        .background(.ultraThinMaterial)
+        .environment(\.colorScheme, .light)
+        .clipShape(RoundedRectangle(cornerRadius: AppDimens.Radius.medium))
+        .shadow(color: Color.black.opacity(0.15), radius: 10, x: 0, y: 4)
     }
 }

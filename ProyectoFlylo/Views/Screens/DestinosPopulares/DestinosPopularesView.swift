@@ -31,7 +31,7 @@ struct DestinosPopularesView: View {
                                     Circle()
                                         .fill(AppColors.primaryLight)
                                         .frame(width: 60, height: 60)
-                                    Image(systemName: "airplane.circle.fill")
+                                    Image(systemName: "safari.fill")
                                         .font(.system(size: 30))
                                         .foregroundStyle(AppColors.primary)
                                 }
