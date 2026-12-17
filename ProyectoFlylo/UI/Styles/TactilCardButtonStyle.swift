@@ -11,7 +11,7 @@ struct TactilCardButtonStyle: ButtonStyle {
     
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.90 : 1.0)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.8 : 1.0)
             .opacity(configuration.isPressed ? 0.8 : 1.0)
             .animation(.snappy(duration: 0.22, extraBounce: 0.1), value: configuration.isPressed)
             .sensoryFeedback(.selection, trigger: configuration.isPressed) { _, isPressed in
