@@ -5,6 +5,7 @@
 //  Created by user301904 on 11/25/26.
 //
 import SwiftUI
+import Kingfisher
 
 struct MenuItemTurismo: Identifiable, Hashable {
     let id: String
@@ -49,6 +50,12 @@ extension MenuItemTurismo {
             ruta: .estadisticas
         ),
         MenuItemTurismo(
+            nombre: "Rutas Turísticas",
+            descripcion: "Gestiona rutas y excursiones",
+            icono: "signpost.right.and.left.fill",
+            ruta: .rutas
+        ),
+        MenuItemTurismo(
             nombre: "Destinos Populares",
             descripcion: "Selección destacada para visitar",
             icono: "safari.fill",
@@ -59,6 +66,8 @@ extension MenuItemTurismo {
 
 struct DashboardView: View {
     @Environment(AppRouter.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var appeared = false
     
     var body: some View {
         let items = MenuItemTurismo.menuItems
@@ -69,14 +78,22 @@ struct DashboardView: View {
         
         ScrollView {
             VStack(spacing: 16) {
-                // Banner superior de Turismo Flylo
+                // Banner superior de Turismo Flylo con Kingfisher
                 ZStack(alignment: .bottomLeading) {
-                    RemoteImageView(
-                        urlString: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1000&auto=format&fit=crop&q=80",
-                        contentMode: .fill
-                    )
-                    .frame(height: 220)
-                    .clipped()
+                    GeometryReader { proxy in
+                        if let url = URL(string: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1000&auto=format&fit=crop&q=80") {
+                            KFImage(url)
+                                .placeholder {
+                                    Color.gray.opacity(0.2)
+                                        .overlay { ProgressView() }
+                                }
+                                .fade(duration: 0.25)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: proxy.size.width, height: proxy.size.height)
+                                .clipped()
+                        }
+                    }
                     
                     LinearGradient(
                         colors: [.clear, Color.black.opacity(0.4), Color.black.opacity(0.85)],
@@ -104,19 +121,28 @@ struct DashboardView: View {
                     }
                     .padding(AppDimens.Spacing.medium)
                 }
+                .frame(height: 220)
                 .clipShape(RoundedRectangle(cornerRadius: AppDimens.Radius.large))
                 .padding(.horizontal, 16)
                 .padding(.top, 10)
                 
-                // Cuadrícula de opciones
+                // Cuadrícula de opciones con animación escalonada y estilo táctil
                 LazyVGrid(columns: columnas, alignment: .center, spacing: 14) {
-                    ForEach(items) { item in
+                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                         Button {
                             seleccionarOpcion(for: item)
                         } label: {
                             MenuCardTurismoView(item: item)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TactilCardButtonStyle())
+                        .opacity(appeared ? 1 : 0)
+                        .offset(y: (appeared || reduceMotion) ? 0 : 20)
+                        .animation(
+                            reduceMotion
+                                ? .easeInOut(duration: 0.5)
+                                : .spring(duration: 0.8, bounce: 0.5).delay(Double(index) * 0.2),
+                            value: appeared
+                        )
                     }
                 }
                 .padding(.horizontal, 16)
@@ -126,6 +152,10 @@ struct DashboardView: View {
         .background(AppColors.background.ignoresSafeArea())
         .navigationTitle("Flylo")
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            guard !appeared else { return }
+            appeared = true
+        }
     }
     
     private func seleccionarOpcion(for item: MenuItemTurismo) {

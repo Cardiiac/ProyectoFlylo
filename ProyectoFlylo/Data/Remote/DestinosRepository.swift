@@ -8,6 +8,6 @@ import Foundation
 
 struct DestinosRepository {
     func listDestinos() async throws -> [Destino] {
-        try await ApiClient.get("destino.php")
+        try await ApiClient.get(AppConfig.Endpoints.DESTINOS)
     }
 }

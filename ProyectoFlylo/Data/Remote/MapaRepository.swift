@@ -8,6 +8,6 @@ import Foundation
 
 struct MapaRepository {
     func listPuntos() async throws -> [PuntoMapa] {
-        try await ApiClient.get("mapa.php")
+        try await ApiClient.get(AppConfig.Endpoints.MAPA)
     }
 }

@@ -12,9 +12,11 @@ struct AtractivoCardView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ZStack(alignment: .topTrailing) {
-                RemoteImageView(urlString: atractivo.imagenchica, contentMode: .fill)
+                Color.clear
                     .frame(height: 125)
-                    .frame(maxWidth: .infinity)
+                    .overlay {
+                        RemoteImageView(urlString: atractivo.imagenchica, contentMode: .fill)
+                    }
                     .clipped()
                 
                 // Badge de valoración

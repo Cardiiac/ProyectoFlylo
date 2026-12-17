@@ -57,10 +57,12 @@ struct AtractivoDetalleView: View {
             precioguia: 45,
             unidadesenexistencia: 500,
             detalle: "Ciudadela inca",
-            descripcion: "Maravilla del mundo",
+            descripcion: "<p>Maravilla del mundo</p>",
             mejor_epoca: "Mayo a Octubre",
             clima: "Templado",
-            altitud: "2430m"
+            altitud: "2430m",
+            promedioestrellas: 5,
+            totalcalificaciones: 420
         ))
     }
 }

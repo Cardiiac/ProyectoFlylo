@@ -34,6 +34,8 @@ struct ContentView: View {
                         EstadisticasView()
                     case .destinosPopulares:
                         DestinosPopularesView()
+                    case .rutas:
+                        RutasView()
                     }
                 }
         }

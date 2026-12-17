@@ -10,11 +10,11 @@ struct ToursRepository {
     static let shared = ToursRepository()
     
     func listCategorias() async throws -> [CategoriaTour] {
-        try await ApiClient.get("categorias.php")
+        try await ApiClient.get(AppConfig.Endpoints.CATEGORIAS)
     }
     
     func fetchAtractivos(idCategoria: Int) async throws -> [Atractivo] {
-        var components = URLComponents(string: "atractivos.php")
+        var components = URLComponents(string: AppConfig.Endpoints.ATRACTIVOS)
         components?.queryItems = [
             URLQueryItem(name: "idcategoria", value: String(idCategoria))
         ]
@@ -25,7 +25,7 @@ struct ToursRepository {
     }
     
     func fetchAtractivoDetalle(idAtractivo: Int) async throws -> [Atractivo] {
-        var components = URLComponents(string: "atractivos.php")
+        var components = URLComponents(string: AppConfig.Endpoints.ATRACTIVOS)
         components?.queryItems = [
             URLQueryItem(name: "idatractivo", value: String(idAtractivo))
         ]

@@ -17,6 +17,7 @@ enum AppRoute: Hashable {
     case mapa
     case estadisticas
     case destinosPopulares
+    case rutas
 }
 
 @Observable

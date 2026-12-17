@@ -23,6 +23,8 @@ struct Atractivo: Codable, Identifiable, Hashable {
     let mejor_epoca: String?
     let clima: String?
     let altitud: String?
+    let promedioestrellas: Int?
+    let totalcalificaciones: Int?
     
     var id: Int { idatractivo }
 }

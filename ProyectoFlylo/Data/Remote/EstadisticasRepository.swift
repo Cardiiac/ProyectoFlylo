@@ -8,6 +8,6 @@ import Foundation
 
 struct EstadisticasRepository {
     func listEstadisticas() async throws -> [EstadisticaTurismo] {
-        try await ApiClient.get("estadisticas.php")
+        try await ApiClient.get(AppConfig.Endpoints.ESTADISTICAS)
     }
 }
