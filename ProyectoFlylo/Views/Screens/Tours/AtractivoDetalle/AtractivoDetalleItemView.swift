@@ -63,28 +63,14 @@ struct AtractivoDetalleItemView: View {
             }
             
             if let precio = atractivo.precioguia {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Costo referencial de tour:")
-                            .font(.caption)
-                            .foregroundStyle(AppColors.textSecondary)
-                        Text("$\(Int(precio)) USD")
-                            .font(AppTypography.title2)
-                            .foregroundStyle(AppColors.primary)
-                    }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text("Duración estimada:")
-                            .font(.caption)
-                            .foregroundStyle(AppColors.textSecondary)
-                        Text(atractivo.duracion)
-                            .font(AppTypography.headline)
-                            .foregroundStyle(AppColors.secondary)
-                    }
+                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
+                    filaDato(etiqueta: "Precio del tour:", valor: "$\(Int(precio)) USD")
                 }
                 .padding(14)
-                .background(AppColors.primaryLight.opacity(0.7))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.white)
                 .clipShape(RoundedRectangle(cornerRadius: AppDimens.Radius.medium))
+                .shadow(color: Color.black.opacity(0.04), radius: 5, y: 2)
             }
             
             // Ficha técnica del destino
@@ -96,6 +82,7 @@ struct AtractivoDetalleItemView: View {
                 Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
                     filaDato(etiqueta: "País", valor: atractivo.pais)
                     filaDato(etiqueta: "Ciudad", valor: atractivo.ciudad)
+                    filaDato(etiqueta: "Duración", valor: atractivo.duracion)
                     filaDato(etiqueta: "Mejor época", valor: atractivo.mejor_epoca)
                     filaDato(etiqueta: "Clima", valor: atractivo.clima)
                     filaDato(etiqueta: "Altitud", valor: atractivo.altitud)
